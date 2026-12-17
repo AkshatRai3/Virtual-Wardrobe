@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Your personal wardrobe, styled your way.">
+  <title>Closet Club — Your virtual wardrobe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Closet Club home">
+        <span class="brand-mark" aria-hidden="true">c<span>.</span></span>
+        <span>closet<span class="brand-light">club</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="ai-status" id="ai-status" data-state="working" role="status" aria-live="polite">Preparing your wardrobe…</span>
+        <span class="saved-count" id="saved-count">0 saved fits</span>
+        <button class="icon-button" id="favorites-open" aria-label="Open saved outfits" title="Saved fits">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.2 4.2 0 0 1 11 6.4l1 1 1-1a4.2 4.2 0 0 1 7.8 2.3Z"/></svg>
+        </button>
+        <button class="icon-button" id="theme-toggle" aria-label="Switch color theme" title="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR CLOSET, REIMAGINED</p>
+          <h1>Good fits.<br><span>Zero guesswork.</span></h1>
+          <p class="intro-copy">A little outfit inspo, straight from your own wardrobe.</p>
+        </div>
+        <div class="date-chip"><span class="date-sparkle">✳</span> YOUR DAILY STYLE STUDIO</div>
+      </section>
+
+      <nav class="mode-tabs" aria-label="Wardrobe modes">
+        <button class="mode-tab active" id="tab-auto" data-mode="auto" aria-selected="true">
+          <span class="tab-icon">✳</span> Outfit generator
+        </button>
+        <button class="mode-tab" id="tab-builder" data-mode="builder" aria-selected="false">
+          <span class="tab-icon">⠿</span> Fit builder
+        </button>
+      </nav>
+
+      <section class="workspace" id="auto-mode">
+        <div class="stage-column">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE LOOK</p>
+              <h2>Your outfit, on repeat (but never the same)</h2>
+            </div>
+            <label class="occasion-select">
+              <span>THE VIBE</span>
+              <select id="occasion-filter" aria-label="Choose an occasion">
+                <option value="All">Any occasion</option>
+                <option value="Casual">Casual</option>
+                <option value="Smart-Casual">Smart-casual</option>
+                <option value="Party">Party</option>
+                <option value="Formal">Formal</option>
+              </select>
+            </label>
+          </div>
+          <div class="outfit-stage">
+            <div class="stage-decoration stage-decoration-one"></div>
+            <div class="stage-decoration stage-decoration-two"></div>
+            <div class="stage-label"><span class="live-dot"></span> TODAY'S LINEUP</div>
+            <div class="outfit-slots" id="auto-slots"></div>
+            <div class="stage-footer">
+              <span id="stage-caption">Styled from your wardrobe, just for you.</span>
+              <span class="stage-sparkle">✳</span>
+            </div>
+          </div>
+          <div class="stage-actions">
+            <button class="button button-primary" id="generate-button"><span class="shuffle-icon">⤨</span> Shuffle the fit</button>
+            <button class="button button-secondary" id="save-fit"><span class="save-icon">♡</span> Save this fit</button>
+          </div>
+        </div>
+
+        <aside class="rating-card" id="rating-card" aria-live="polite">
+          <div class="rating-topline"><span class="eyebrow">THE VIBE CHECK</span><span class="rating-badge">LIVE SCORE</span></div>
+          <div class="score-wrap"><span class="score-number" id="score-number">—</span><span class="score-denom">/ 10</span></div>
+          <div class="score-meter"><span id="score-meter-fill"></span></div>
+          <p class="verdict" id="verdict">Building your first fit...</p>
+          <p class="score-reason" id="score-reason">The right pieces are just a shuffle away.</p>
+          <div class="palette-heading"><span>YOUR COLOR STORY</span><span id="palette-count">0 COLORS</span></div>
+          <div class="palette-strip" id="palette-strip" aria-label="Outfit color palette"></div>
+          <div class="rating-divider"></div>
+          <div class="rating-foot"><span>Made from your wardrobe</span><span class="rating-foot-mark">✳</span></div>
+        </aside>
+      </section>
+
+      <section class="builder-view hidden" id="builder-mode">
+        <div class="builder-main">
+          <div class="section-heading builder-heading">
+            <div><p class="eyebrow">YOUR CANVAS</p><h2>Make it your own</h2></div>
+            <button class="text-button" id="clear-stage">Clear stage <span>↗</span></button>
+          </div>
+          <div class="outfit-stage builder-stage">
+            <div class="stage-decoration stage-decoration-one"></div>
+            <div class="stage-decoration stage-decoration-two"></div>
+            <div class="stage-label"><span class="live-dot"></span> BUILD YOUR LOOK</div>
+            <div class="outfit-slots" id="builder-slots"></div>
+            <div class="stage-footer"><span>Drop a piece in, or tap one from your closet.</span><span class="stage-sparkle">✳</span></div>
+          </div>
+          <aside class="rating-card builder-rating" aria-live="polite">
+            <div class="rating-topline"><span class="eyebrow">THE VIBE CHECK</span><span class="rating-badge">LIVE SCORE</span></div>
+            <div class="score-wrap"><span class="score-number" id="builder-score-number">—</span><span class="score-denom">/ 10</span></div>
+            <div class="score-meter"><span id="builder-score-meter-fill"></span></div>
+            <p class="verdict" id="builder-verdict">Your canvas is ready.</p>
+            <p class="score-reason" id="builder-score-reason">Add a few pieces to get a vibe check.</p>
+            <div class="palette-heading"><span>YOUR COLOR STORY</span><span id="builder-palette-count">0 COLORS</span></div>
+            <div class="palette-strip" id="builder-palette-strip" aria-label="Outfit color palette"></div>
+            <button class="button button-secondary builder-save" id="save-builder-fit"><span class="save-icon">♡</span> Save this fit</button>
+          </aside>
+        </div>
+        <div class="wardrobe-drawer">
+          <div class="drawer-heading">
+            <div><p class="eyebrow">THE LINEUP</p><h2>Your wardrobe <span class="item-count" id="item-count">12 PIECES</span></h2></div>
+            <label class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="wardrobe-search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
+          </div>
+          <div class="filter-chips" id="category-filters">
+            <button class="filter-chip active" data-category="all">Everything <span id="all-count">12</span></button>
+            <button class="filter-chip" data-category="top">Tops</button>
+            <button class="filter-chip" data-category="bottom">Bottoms</button>
+            <button class="filter-chip" data-category="shoes">Shoes</button>
+            <button class="filter-chip" data-category="outerwear">Outerwear</button>
+          </div>
+          <div class="wardrobe-grid" id="wardrobe-grid"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="app-footer"><span>YOUR STYLE, YOUR RULES.</span><span>BUILT WITH A LITTLE ✳ AND A LOT OF YOU</span></footer>
+  </div>
+
+  <div class="overlay hidden" id="favorites-overlay"></div>
+  <aside class="favorites-panel" id="favorites-panel" aria-label="Saved outfits" aria-hidden="true">
+    <div class="favorites-header"><div><p class="eyebrow">YOUR PERSONAL LOOKBOOK</p><h2>Saved fits</h2></div><button class="icon-button" id="favorites-close" aria-label="Close saved fits">×</button></div>
+    <div class="favorites-list" id="favorites-list"></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
